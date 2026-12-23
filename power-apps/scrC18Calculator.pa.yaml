@@ -1,0 +1,468 @@
+Screens:
+  scrC18Calculator:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+    Children:
+    - lblTitle:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =20
+          Width: =592
+          Height: =48
+          Text: =UniChar(8235) & "מחשבון העמסת פפטיד – DaisoGel C18"
+          Size: =21
+          Color: =RGBA(24, 24, 24, 1)
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblSubtitle:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =68
+          Width: =592
+          Height: =30
+          Text: ="SP-120-15-ODS-RPS · 15 µm · 120 Å"
+          Size: =13
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblDiameter:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 332
+          Y: =112
+          Width: =284
+          Height: =32
+          Text: =UniChar(8235) & "קוטר קולונה (מ״מ)"
+          Size: =14
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblHeight:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =112
+          Width: =284
+          Height: =32
+          Text: =UniChar(8235) & "גובה אריזה (ס״מ)"
+          Size: =14
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - drpDiameter:
+        Control: Classic/DropDown
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 332
+          Y: =146
+          Width: =284
+          Height: =60
+          AccessibleLabel: ="קוטר קולונה במילימטרים"
+          Color: =RGBA(24, 24, 24, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(187, 187, 187, 1)
+          BorderThickness: =1
+          Items: =["25", "40", "50", "80", "100", "110", "200", "300", "400", "600", "800", "1000"]
+          Default: ="600"
+          Size: =18
+    - inpHeight:
+        Control: Classic/TextInput
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =146
+          Width: =284
+          Height: =60
+          AccessibleLabel: ="גובה אריזה בסנטימטרים"
+          Color: =RGBA(24, 24, 24, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(187, 187, 187, 1)
+          BorderThickness: =1
+          Default: ="25"
+          Format: =TextFormat.Number
+          Size: =18
+    - lblLoading:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =226
+          Width: =440
+          Height: =44
+          Text: ="Loading (g Crude/L CV)"
+          Size: =16
+          Color: =RGBA(24, 24, 24, 1)
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Left
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblLoadingValue:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 476
+          Y: =226
+          Width: =140
+          Height: =44
+          Text: =Text(sldLoading.Value, "0", "en-US")
+          Size: =22
+          Color: =RGBA(24, 24, 24, 1)
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - sldLoading:
+        Control: Classic/Slider
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =272
+          Width: =592
+          Height: =56
+          AccessibleLabel: ="Loading, g Crude/L CV"
+          Min: =1
+          Max: =100
+          Default: =20
+          ShowValue: =false
+          HandleFill: =RGBA(24, 24, 24, 1)
+          ValueFill: =RGBA(24, 24, 24, 1)
+          RailFill: =RGBA(200, 200, 200, 1)
+    - lblMin:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =326
+          Width: =60
+          Height: =28
+          Text: ="1"
+          Size: =12
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Left
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblMax:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 556
+          Y: =326
+          Width: =60
+          Height: =28
+          Text: ="100"
+          Size: =12
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblRule1:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =366
+          Width: =592
+          Height: =1
+          Text: =""
+          Fill: =RGBA(221, 221, 221, 1)
+    - lblCvCaption:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 332
+          Y: =378
+          Width: =284
+          Height: =32
+          Text: =UniChar(8235) & "נפח קולונה (1 CV)"
+          Size: =14
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblMassCaption:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =378
+          Width: =284
+          Height: =32
+          Text: =UniChar(8235) & "כמות Crude להזרקה"
+          Size: =14
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblCv:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 332
+          Y: =410
+          Width: =284
+          Height: =46
+          Text: '=With({cv: Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) * IfError(Value(inpHeight.Text, "en-US"), 0) / 1000}, If(cv > 0, Text(cv, "#,##0.00", "en-US") & " L", "–"))'
+          Size: =22
+          Color: =RGBA(24, 24, 24, 1)
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblMass:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =410
+          Width: =284
+          Height: =46
+          Text: '=With({m: Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) * IfError(Value(inpHeight.Text, "en-US"), 0) / 1000 * sldLoading.Value}, If(m > 0, Text(m, "#,##0.0", "en-US") & " g", "–"))'
+          Size: =22
+          Color: =RGBA(24, 24, 24, 1)
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblMassKg:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =456
+          Width: =284
+          Height: =30
+          Text: '=With({m: Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) * IfError(Value(inpHeight.Text, "en-US"), 0) / 1000 * sldLoading.Value / 1000}, If(m > 0, Text(m, "#,##0.000", "en-US") & " kg", "–"))'
+          Size: =13
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblRule2:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =500
+          Width: =592
+          Height: =1
+          Text: =""
+          Fill: =RGBA(221, 221, 221, 1)
+    - lblFlowSection:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =510
+          Width: =592
+          Height: =44
+          Text: =UniChar(8235) & "זרימה וזמן שהייה"
+          Size: =17
+          Color: =RGBA(24, 24, 24, 1)
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblVelocity:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 332
+          Y: =566
+          Width: =284
+          Height: =40
+          Text: =UniChar(8235) & "מהירות לינארית (cm/h)"
+          Size: =14
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblFlow:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 164
+          Y: =566
+          Width: =144
+          Height: =40
+          Text: =UniChar(8235) & "קצב זרימה"
+          Size: =14
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - drpFlowUnit:
+        Control: Classic/DropDown
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =566
+          Width: =130
+          Height: =40
+          AccessibleLabel: ="יחידות קצב זרימה"
+          Color: =RGBA(24, 24, 24, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(187, 187, 187, 1)
+          BorderThickness: =1
+          Items: =["L/min", "mL/min"]
+          Default: ="L/min"
+          Size: =13
+    - inpVelocity:
+        Control: Classic/TextInput
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 332
+          Y: =612
+          Width: =284
+          Height: =60
+          AccessibleLabel: ="מהירות לינארית cm/h"
+          Color: =RGBA(24, 24, 24, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(187, 187, 187, 1)
+          BorderThickness: =1
+          Default: =Text(Coalesce(varVelocity, 300), "0.0", "en-US")
+          Format: =TextFormat.Number
+          Size: =18
+          OnChange: '=With({v: IfError(Value(Self.Text, "en-US"), 0)}, If(v <= 0, Reset(inpVelocity), v <> Value(Self.Default, "en-US"), Set(varVelocity, v)))'
+    - inpFlow:
+        Control: Classic/TextInput
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =612
+          Width: =284
+          Height: =60
+          AccessibleLabel: ="קצב זרימה"
+          Color: =RGBA(24, 24, 24, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(187, 187, 187, 1)
+          BorderThickness: =1
+          Default: '=With({q: Coalesce(varVelocity, 300) * Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) / 60000}, If(drpFlowUnit.Selected.Value = "mL/min", Text(q * 1000, "0.0", "en-US"), q < 1, Text(q, "0.000", "en-US"), Text(q, "0.00", "en-US")))'
+          Format: =TextFormat.Number
+          Size: =18
+          OnChange: '=With({f: IfError(Value(Self.Text, "en-US"), 0)}, If(f <= 0, Reset(inpFlow), f <> Value(Self.Default, "en-US"), Set(varVelocity, f / If(drpFlowUnit.Selected.Value = "mL/min", 1000, 1) * 60000 / (Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2)))))'
+    - lblRtCaption:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 332
+          Y: =688
+          Width: =284
+          Height: =32
+          Text: =UniChar(8235) & "זמן שהייה (1 CV)"
+          Size: =14
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblFlowCaption:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =688
+          Width: =284
+          Height: =32
+          Text: =UniChar(8235) & "קצב זרימה"
+          Size: =14
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblRt:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 332
+          Y: =720
+          Width: =284
+          Height: =46
+          Text: '=With({t: IfError(Value(inpHeight.Text, "en-US"), 0) / Coalesce(varVelocity, 300) * 60}, If(t > 0, Text(t, "#,##0.0", "en-US") & " min", "–"))'
+          Size: =22
+          Color: =RGBA(24, 24, 24, 1)
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblRtSec:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 332
+          Y: =766
+          Width: =284
+          Height: =30
+          Text: '=With({t: IfError(Value(inpHeight.Text, "en-US"), 0) / Coalesce(varVelocity, 300) * 3600}, If(t > 0, Text(t, "#,##0", "en-US") & " s", "–"))'
+          Size: =13
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblFlowH:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =720
+          Width: =284
+          Height: =46
+          Text: '=With({q: Coalesce(varVelocity, 300) * Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) / 60000 * 60}, If(q > 0, Text(q, "#,##0.0", "en-US") & " L/h", "–"))'
+          Size: =22
+          Color: =RGBA(24, 24, 24, 1)
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblFlowMl:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =766
+          Width: =284
+          Height: =30
+          Text: '=With({q: Coalesce(varVelocity, 300) * Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) / 60000 * 1000}, If(q > 0, Text(q, "#,##0", "en-US") & " mL/min", "–"))'
+          Size: =13
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+    - lblWarning:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =808
+          Width: =592
+          Height: =60
+          Text: '=UniChar(8235) & "העמסה גבוהה: נדרש Loading Study לאימות הפרדה, טוהר והתאוששות."'
+          Size: =13
+          Color: =RGBA(128, 80, 0, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
+          Visible: =sldLoading.Value > 40
+    - btnReset:
+        Control: Classic/Button
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 416
+          Y: =884
+          Width: =200
+          Height: =60
+          Text: =UniChar(8235) & "איפוס ערכים"
+          Size: =15
+          Color: =RGBA(24, 24, 24, 1)
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(187, 187, 187, 1)
+          BorderThickness: =1
+          HoverFill: =RGBA(240, 240, 240, 1)
+          HoverColor: =RGBA(24, 24, 24, 1)
+          OnSelect: =Set(varVelocity, 300); Reset(drpDiameter); Reset(inpHeight); Reset(sldLoading); Reset(inpVelocity); Reset(inpFlow)
+    - lblNote:
+        Control: Label
+        Properties:
+          X: =(Parent.Width - 640) / 2 + 24
+          Y: =960
+          Width: =592
+          Height: =50
+          Text: =UniChar(8235) & "העמסה מחושבת אינה מבטיחה קיבולת הפרדה בפועל."
+          Size: =12
+          Color: =RGBA(90, 90, 90, 1)
+          FontWeight: =FontWeight.Normal
+          Align: =Align.Right
+          PaddingLeft: =0
+          PaddingRight: =0
