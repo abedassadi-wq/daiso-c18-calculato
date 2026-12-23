@@ -320,7 +320,7 @@ Screens:
           Default: =Text(Coalesce(varVelocity, 300), "0.0", "en-US")
           Format: =TextFormat.Number
           Size: =18
-          OnChange: '=With({v: IfError(Value(Self.Text, "en-US"), 0)}, If(v <= 0, Reset(inpVelocity), v <> Value(Self.Default, "en-US"), Set(varVelocity, v)))'
+          OnChange: =If(IfError(Value(Self.Text, "en-US"), 0) <= 0, Notify("יש להזין מספר גדול מ-0", NotificationType.Warning)); If(IfError(Value(Self.Text, "en-US"), 0) > 0 && IfError(Value(Self.Text, "en-US"), 0) <> Value(Text(Coalesce(varVelocity, 300), "0.0", "en-US"), "en-US"), Set(varVelocity, IfError(Value(Self.Text, "en-US"), 0)))
     - inpFlow:
         Control: Classic/TextInput
         Properties:
@@ -333,10 +333,10 @@ Screens:
           Fill: =RGBA(255, 255, 255, 1)
           BorderColor: =RGBA(187, 187, 187, 1)
           BorderThickness: =1
-          Default: '=With({q: Coalesce(varVelocity, 300) * Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) / 60000}, If(drpFlowUnit.Selected.Value = "mL/min", Text(q * 1000, "0.0", "en-US"), q < 1, Text(q, "0.000", "en-US"), Text(q, "0.00", "en-US")))'
+          Default: =If(drpFlowUnit.Selected.Value = "mL/min", Text(Coalesce(varVelocity, 300) * Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) / 60000 * 1000, "0.0", "en-US"), Coalesce(varVelocity, 300) * Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) / 60000 < 1, Text(Coalesce(varVelocity, 300) * Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) / 60000, "0.000", "en-US"), Text(Coalesce(varVelocity, 300) * Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) / 60000, "0.00", "en-US"))
           Format: =TextFormat.Number
           Size: =18
-          OnChange: '=With({f: IfError(Value(Self.Text, "en-US"), 0)}, If(f <= 0, Reset(inpFlow), f <> Value(Self.Default, "en-US"), Set(varVelocity, f / If(drpFlowUnit.Selected.Value = "mL/min", 1000, 1) * 60000 / (Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2)))))'
+          OnChange: =If(IfError(Value(Self.Text, "en-US"), 0) <= 0, Notify("יש להזין מספר גדול מ-0", NotificationType.Warning)); If(IfError(Value(Self.Text, "en-US"), 0) > 0 && IfError(Value(Self.Text, "en-US"), 0) <> Value(If(drpFlowUnit.Selected.Value = "mL/min", Text(Coalesce(varVelocity, 300) * Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) / 60000 * 1000, "0.0", "en-US"), Coalesce(varVelocity, 300) * Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) / 60000 < 1, Text(Coalesce(varVelocity, 300) * Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) / 60000, "0.000", "en-US"), Text(Coalesce(varVelocity, 300) * Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2) / 60000, "0.00", "en-US")), "en-US"), Set(varVelocity, IfError(Value(Self.Text, "en-US"), 0) / If(drpFlowUnit.Selected.Value = "mL/min", 1000, 1) * 60000 / (Pi() * Power(Value(drpDiameter.Selected.Value, "en-US") / 20, 2))))
     - lblRtCaption:
         Control: Label
         Properties:
